@@ -1,0 +1,554 @@
+/* --- CSS 變數 (Variables) --- */
+:root {
+    --font-primary: 'Noto Serif TC', serif;
+    
+    /* 品牌配色：調整為更優雅的米金色調 */
+    --color-primary: #DAA520; /* 金菊色 (Goldenrod)，優雅的金色 */
+    --color-primary-hover: #B8860B; /* 深金黃色，用於懸停效果 */
+    --color-secondary: #8B4513; /* 土棕色，代表大地和礦石的天然 */
+    --color-background-light: #F9F7F5; /* 暖米白色，柔和背景 */
+    --color-background-dark: #5d5d5d; /* 深灰色，用於頁腳 */
+    --color-text-dark: #333333; /* 主要文本顏色 */
+    --color-text-light: #666666; /* 次要文本顏色 */
+    --color-white: #FFFFFF;
+}
+
+/* --- 基礎樣式 (Base Reset) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background-light);
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-weight: 500;
+}
+
+/* --- 頁首 (Header) --- */
+.main-header {
+    background-color: var(--color-white);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-primary); /* 金色店名 */
+}
+
+.main-nav .nav-list {
+    display: flex;
+    gap: 30px;
+}
+
+.main-nav .nav-list a {
+    font-size: 1.1em;
+    padding: 5px 0;
+    position: relative;
+}
+
+.main-nav .nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+
+.main-nav .nav-list a:hover::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none; /* 桌面隱藏 */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--color-text-dark);
+}
+
+/* --- 英雄橫幅 (Hero Banner) --- */
+.hero-banner {
+    background: url('ROCK/All.jpg') center/cover no-repeat;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--color-white);
+    position: relative;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.35); /* 半透明遮罩 */
+    z-index: 1;
+}
+
+.hero-banner h1, .hero-banner p, .hero-banner .cta-button {
+    z-index: 2;
+}
+
+.hero-banner h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.hero-banner p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+    padding: 12px 35px;
+    border: 2px solid var(--color-primary); /* 邊框增強質感 */
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button:hover {
+    background-color: var(--color-primary-hover); 
+    border-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* --- 內容區塊 (Sections) --- */
+main {
+    padding: 50px 0;
+}
+
+section {
+    padding: 50px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section h2 {
+    font-size: 2.2em;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--color-text-dark);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+}
+
+.about-section p {
+    max-width: 800px;
+    margin: 15px auto;
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: 1.05em;
+    line-height: 1.7;
+}
+
+/* --- 產品網格 (Product Section) --- */
+.product-grid {
+    display: grid;
+    /* 桌面固定排 4 欄 (您要求的排版) */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+}
+
+.product-item {
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-item img {
+    width: 100%;
+    height: 200px; /* 固定圖片高度 */
+    object-fit: cover;
+    display: block;
+}
+
+.product-content {
+    padding: 20px 15px;
+}
+
+.product-content h3 {
+    font-size: 1.4em;
+    color: var(--color-text-dark);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.product-content p {
+    font-size: 0.9em;
+    color: var(--color-text-light);
+    height: 4.5em; 
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; 
+    -webkit-box-orient: vertical;
+}
+
+/* --- 頁腳 (Footer) --- */
+.main-footer {
+    background-color: var(--color-background-dark);
+    color: var(--color-white);
+    padding: 60px 5% 20px;
+    font-size: 0.9em;
+}
+
+.footer-content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-col h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col a, .footer-col p {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--color-white);
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 20px;
+}
+
+/* ============================================== */
+/* --- Modal 模態框樣式 --- */
+/* ============================================== */
+
+/* 覆蓋整個視窗的背景 */
+.modal {
+    display: none; /* 初始隱藏 */
+    position: fixed; 
+    z-index: 2000; /* 確保在所有內容之上 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); /* 半透明黑色背景 */
+    backdrop-filter: blur(5px); /* 輕微模糊背景，現代效果 */
+    padding-top: 60px;
+}
+
+/* 模態框內容區塊 (居中對齊) */
+.modal-content {
+    background-color: var(--color-white);
+    margin: 5% auto; /* 5% 上下，自動左右居中 */
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 900px; /* 最大寬度限制 */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    border-radius: 5px;
+    animation: fadeIn 0.3s;
+}
+
+/* 彈出動畫 */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* 關閉按鈕 (右上角 X) */
+.close-button {
+    color: var(--color-text-dark);
+    font-size: 30px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-primary);
+}
+
+/* 模態框內的內容佈局 */
+.modal-body {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.modal-body #modal-image {
+    width: 45%;
+    height: 350px; 
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal-info {
+    width: 55%;
+}
+
+.modal-info h2 {
+    font-size: 2em;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.modal-info #modal-description {
+    line-height: 1.8;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+    min-height: 80px; 
+}
+
+.modal-price {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 20px;
+}
+
+.modal-add-to-cart {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+    padding: 10px 25px;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.modal-add-to-cart:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 確保 product-item 可以點擊 */
+.product-item {
+    cursor: pointer;
+}
+
+
+/* ============================================== */
+/* --- 響應式設計 (RWD) 調整 --- */
+/* ============================================== */
+
+/* 1. 平板電腦 (Tablet) 1024px 以下 */
+@media (max-width: 1024px) {
+    .product-grid {
+        /* 在平板上排 3 欄 */
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+/* 2. 中型平板 (Mid-Tablet) 768px 以下 */
+@media (max-width: 768px) {
+    /* Header/Navigation */
+    .main-nav {
+        display: none; 
+        position: absolute;
+        top: 60px; 
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+    }
+
+    .main-nav.active {
+        display: block;
+    }
+
+    .main-nav .nav-list {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .main-nav .nav-list li {
+        border-bottom: 1px solid #eee;
+    }
+
+    .main-nav .nav-list a {
+        display: block;
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Hero */
+    .hero-banner {
+        height: 50vh;
+    }
+
+    .hero-banner h1 {
+        font-size: 2.5em;
+    }
+
+    /* Product Grid */
+    .product-grid {
+        /* 在手機上排 2 欄 */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .product-item img {
+        height: 150px;
+    }
+
+    /* Footer */
+    .footer-content-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-col h3 {
+        margin-top: 15px;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .social-links {
+        align-items: center;
+    }
+
+    /* Modal RWD */
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+
+    .modal-body {
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .modal-body #modal-image,
+    .modal-info {
+        width: 100%;
+    }
+
+    .modal-body #modal-image {
+        height: auto; 
+    }
+}
+
+/* 3. 小型手機 (Small Mobile) 480px 以下 */
+@media (max-width: 480px) {
+    .product-grid {
+        /* 在極小螢幕上排 1 欄 */
+        grid-template-columns: 1fr;
+    }
+}

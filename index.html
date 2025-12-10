@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eve Lumière | 水晶礦石專賣</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Eve Lumière</div>
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#about">關於我們</a></li>
+                <li><a href="#menu">商品系列</a></li>
+                <li><a href="#footer">聯絡我們</a></li> 
+            </ul>
+        </nav>
+        <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <h1>發現您的內在光芒</h1>
+            <p>精選天然水晶礦石，為您的生活帶來平衡與能量。</p>
+            <a href="#menu" class="cta-button">立即選購</a>
+        </section>
+        
+        <section id="about" class="about-section">
+            <h2>關於 Eve Lumière</h2>
+            <p>我們堅信每一顆水晶都蘊含著來自大地的獨特能量。</p>
+            <p>Eve Lumière 致力於提供最高品質的天然礦石，為您帶來和諧、療癒與美麗。</p>
+            <p>所有商品均由專業人士精心挑選與淨化，確保您收到的是最純正的能量載體。</p>
+        </section>
+
+
+        <section id="menu" class="product-section">
+            <h2>水晶礦石 (Crystals)</h2>
+            <div class="product-grid">
+                
+                <div class="product-item" onclick="openModal('amethyst')">
+                    <img src="ROCK/Purple.jpeg" alt="紫水晶原礦" data-unsplash-id="amethyst">
+                    <div class="product-content">
+                        <h3>紫水晶</h3>
+                        <p>以其獨特的紫色調著稱，有助於冥想和精神成長，增強直覺力，平靜思緒。常被視為靈性和直覺的象徵，代表心靈的覺醒和內在平衡。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('rose-quartz')">
+                    <img src="ROCK/Pink.jpg" alt="粉晶" data-unsplash-id="rose-quartz">
+                    <div class="product-content">
+                        <h3>粉晶</h3>
+                        <p>一種淺粉色的水晶，常被視為愛情的象徵，擁有柔和的光澤和透明至半透明的質地。能增進人際關係，促進愛情和親密感，舒緩心靈。象徵無條件的愛與溫柔，代表內心的和平與情感的淨化。
+</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('citrine')">
+                    <img src="ROCK/Yellow.jpg" alt="黃水晶" data-unsplash-id="citrine">
+                    <div class="product-content">
+                        <h3>黃水晶</h3>
+                        <p>擁有如陽光般溫暖的金黃色澤，象徵財富、希望和正能量。具備招財聚富、提升自信、穩定氣場等多重能量功效財富之石，能增加自信與決斷力，帶來事業與財運。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('clear-quartz')">
+                    <img src="ROCK/White.jpg" alt="白水晶" data-unsplash-id="clear-quartz">
+                    <div class="product-content">
+                        <h3>白水晶</h3>
+                        <p>最常見的水晶之一，以其透明度和晶瑩剔透的外觀聞名。用於凈化和增強身心的能量，清除負能量，提高思維清晰度。被視為智慧和清晰的象徵，代表精神的清醒和內心的純淨。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('obsidian')">
+                    <img src="ROCK/Black.jpg" alt="黑曜石" data-unsplash-id="obsidian">
+                    <div class="product-content">
+                        <h3>黑曜石</h3>
+                        <p>天然形成的火山玻璃，通常呈現深黑色並帶有玻璃般的光澤。是一種保護性的石頭，能夠阻擋負面能量，幫助清除心靈障礙。代表保護和力量，象徵從內心深處驅逐恐懼和負面情緒的能力。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('green-fluorite')">
+                    <img src="ROCK/Green.jpg" alt="綠幽靈" data-unsplash-id="green-fluorite">
+                    <div class="product-content">
+                        <h3>綠幽靈</h3>
+                        <p>因為綠色內含物形成層層疊疊、宛如幻影般的獨特景象聞名。能量強大且象徵財運與事業運的水晶，以其招財、助事業、提升決策力與增強健康運勢。</p>
+                    </div>
+                </div>
+
+                <div class="product-item" onclick="openModal('aquamarine')">
+                    <img src="ROCK/Moon.jpg" alt="月光石" data-unsplash-id="aquamarine">
+                    <div class="product-content">
+                        <h3>月光石</h3>
+                        <p>透明清澈、皎潔如月光的色澤。能夠洞察人的內心、外在週期性變化的原石，並和愛、感情、生育、婚姻等與女性能量的主題有關聯。同時也象徵光明、和平與希望，帶來平靜、自我提升的正能量。</p>
+                    </div>
+                </div>
+
+                <div class="product-item" onclick="openModal('labradorite')">
+                    <img src="ROCK/Money.jpg" alt="拉長石原礦" data-unsplash-id="labradorite">
+                    <div class="product-content">
+                        <h3>鈦晶</h3>
+                        <p>一種被鈦元素覆蓋的水晶，呈現出迷人的金屬光澤和彩虹般的色彩。提供強大的保護，增強個人力量，並驅散負面能量。代表著力量和勇氣，象徵著超越挑戰和達成目標的決心。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section bracelet-section">
+            <h2>水晶手鍊 (Bracelets)</h2>
+            <div class="product-grid">
+                
+                <div class="product-item" onclick="openModal('moonstone')">
+                    <img src="images/月光練.jpg">
+                    <div class="product-content">
+                        <h3>月光石手鍊</h3>
+                        <p>月光石自古被認為與是月亮女神贈與人們的禮物，象徵健康和富貴。在西方又被稱作「戀人之石」，促進感情的和諧交融，相愛的人把它當作定情的信物，單身者可以吸引人生的另一伴。配戴月光石以溫柔的氣息舒緩剛烈脾氣，讓我們處事更加圓融。有了月光石的陪伴，就像一股充滿安定的暖流，流淌至心坎裡。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('ghost-quartz')">
+                    <img src="images/綠幽靈練.jpg" data-unsplash-id="ghost-quartz-bracelet">
+                    <div class="product-content">
+                        <h3>綠幽靈手鍊</h3>
+                        <p>綠幽靈是一顆兼具美感、能量與文化內涵的寶石，適合追求事業突破、財富累積、情緒平衡與靈性成長的人士佩戴與收藏。它的翠綠幻影不僅是大自然的藝術傑作，更承載了成長與繁榮的象徵意義。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('garnet')">
+                    <img src="images/白水晶練.jpg" alt="白水晶手鍊" data-unsplash-id="garnet-bracelet">
+                    <div class="product-content">
+                        <h3>白水晶手鐲</h3>
+                        <p>所有水晶中，能量最平穩、純粹、多元，也適合所有人。能夠平衡體內脈輪，綜合強化氣場，是提升身心靈的絕佳選擇！</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('amazonite')">
+                    <img src="images/粉精煉.jpg" alt="粉晶手鍊" data-unsplash-id="amazonite-bracelet">
+                    <div class="product-content">
+                        <h3>粉晶手鐲</h3>
+                        <p>粉晶是最佳的愛情之石，渴望好人緣的你，絕不能錯過！粉晶可增強氣場裡的粉紅光，在情感上增加桃花運、好人緣；商場上有助於貴人緣。幫助異性緣及促進情感和諧，是最佳的愛情靈石。</p>
+                    </div>
+                </div>
+                
+                <div class="product-item" onclick="openModal('black-hair-quartz')">
+                    <img src="images/黑曜石練.jpg" alt="黑曜石手鍊" data-unsplash-id="black-hair-quartz-bracelet">
+                    <div class="product-content">
+                        <h3>黑曜石手鐲</h3>
+                        <p>黑曜石就像我們的保鑣，生活上能夠驅吉避凶；身心靈上，他能除去負能量，吸收病氣，讓我們擁有穩健的身體與健康的心靈。有了黑曜石的保護，讓我們避開壞運氣！</p>
+                    </div>
+                </div>
+
+                <div class="product-item" onclick="openModal('strawberry-quartz')">
+                    <img src="images/黃水晶練.jpg" alt="黃水晶手鍊" data-unsplash-id="strawberry-quartz-bracelet">
+                    <div class="product-content">
+                        <h3>黃水晶手鐲</h3>
+                        <p>黃水晶對應著太陽神經叢，能強化自我能量的中心，獨特的暖色調能為配戴者帶來財運以及行動力，並擁有強大的聚財能量。</p>
+                    </div>
+                </div>
+
+                <div class="product-item" onclick="openModal('rutile-quartz')">
+                    <img src="images/鈦晶練.jpg" alt="鈦晶手鍊" data-unsplash-id="rutile-quartz-bracelet">
+                    <div class="product-content">
+                        <h3>鈦晶手鐲</h3>
+                        <p>鈦晶也對應著太陽神經叢，不僅是凝聚財氣的水晶，對事業運也有很大的幫助，並可改善精神狀態遠離負能量，象徵著富貴吉祥。</p>
+                    </div>
+                </div>
+
+                <div class="product-item" onclick="openModal('kyanite')">
+                    <img src="images/紫水晶練.jpg" alt="紫水晶手鍊" data-unsplash-id="kyanite-bracelet">
+                    <div class="product-content">
+                        <h3>紫水晶手鐲</h3>
+                        <p>紫水晶意義代表著腦部的智慧與開悟，他對應人體的頭頂，在脈輪中是屬於第七脈輪。針對內在，他幫助我們解除身體的倦怠感，改變不良的習慣和生活中的既定印象，提升我們的精神層次，創造新的可能性並帶來成長。',</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer id="footer" class="main-footer">
+        <div class="footer-content-grid">
+            
+            <div class="footer-col">
+                <h3>ABOUT US</h3>
+                <ul>
+                    <li><a href="#">品牌故事</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>COMPANY</h3>
+                <p>Eve Lumière</p>
+                 <p>evelumiere@gmail.com</p>
+                <p>饒庭翊國際時尚有限公司</p>
+                <p>統編︱20050802</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>SERVICE</h3>
+                <ul>
+                    <li><a href="#">購物須知</a></li>
+                    <li><a href="#">常見問題</a></li>
+                    <li><a href="#">退換貨政策</a></li>
+                    <li><a href="#">隱私權政策</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>SOCIALS</h3>
+                <div class="social-links">
+                
+                    
+                    <a href="#" target="_blank" aria-label="Facebook" class="social-icon">  
+                        <img src="ICON/FB.svg" alt="Facebook 圖標" class="social-img">  
+                    </a>
+                    
+                    <a href="#" target="_blank" aria-label="Instagram" class="social-icon">
+                           <img src="ICON/IG.svg" alt="Instagram 圖標" class="social-img"> 
+                    </a>
+                    
+                    <a href="#" target="_blank" aria-label="Line" class="social-icon">
+                           <img src="ICON/LINE.svg" alt="Line 圖標" class="social-img">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2025 Eve Lumière Crystal. All rights reserved.
+        </div>
+    </footer>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="產品圖片">
+                <div class="modal-info">
+                    <h2 id="modal-title">產品名稱</h2>
+                    <p id="modal-description">詳細描述</p>
+                    <p class="modal-price">價格: NT$ XXXX</p>
+                    <button class="modal-add-to-cart">加入購物車</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
